@@ -3560,6 +3560,11 @@
   (2026-11-13, 관찰 전용 — 매매와 import·시크릿·concurrency 전부 분리). test_channel_watch.py
 - elliott_count.json / elliott_watch.py: BTC 엘리엇 카운트 동결 + 일일 판정 (브리핑 전용, 매매 무관).
   라벨은 JSON 에만 있고 코드는 판정만 한다 — 재라벨은 revisions 에 사유와 함께 커밋으로 남긴다. test_elliott_watch.py(33)
+- nasdaq-terms/: **매매와 무관한 별도 웹페이지** (2026-12-15 사용자 요청) — 트럼프 1기·2기 나스닥 종합지수를 취임 직전 종가 = 100 으로 맞춰
+  경과 월 기준으로 겹쳐 비교하는 대시보드. React·TypeScript·Recharts·Tailwind(Vite), 자체 README. 데이터는 Nasdaq 공식 COMP 일별 종가
+  스냅샷(`src/data/ixic-daily.json`, 갱신 `npm run fetch-data`) — Yahoo·Stooq·FRED 는 수집 시점에 받지 못해 교차 검증 미실시(화면에 표시).
+  수집(scripts/) · 계산(src/lib/) · 화면(src/components/) 분리, vitest 18건. 파이썬 매매·연구 코드와 import·시크릿·스케줄 연결 없음.
+  CI 는 `.github/workflows/nasdaq_terms.yml`(그 폴더가 바뀔 때만, 스케줄 없음)
 - research_log.csv: 106건 시험 기록
 - RESEARCH_LOOP.md / research_backlog.json / test_research_loop.py: 자율 연구 루프 절차·가설 큐·장부 고정(2026-10-26).
 - research_cycle_prompt.md / research_spawner_prompt.md: 자식 세션 프롬프트 **원본**(레포가 원본, 변경은 PR) / 스포너 예약 작업

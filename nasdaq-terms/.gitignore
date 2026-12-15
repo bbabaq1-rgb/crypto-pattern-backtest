@@ -1,0 +1,8 @@
+node_modules/
+dist/
+artifact/
+data/raw/
+*.local
+
+# 레포 루트의 .gitignore 가 data/ 를 통째로 무시한다(매매용 CSV). 이 페이지의 수집 결과는 커밋 대상이다.
+!src/data/

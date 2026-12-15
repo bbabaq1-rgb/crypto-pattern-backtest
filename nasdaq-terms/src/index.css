@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* 레이아웃: 한 열 대시보드 — 요약 지표 → 한 줄 필터 → 겹친 선 차트 → 월별·연도별 → 표 → 기준 설명 */
+@theme static {
+  --color-bg: #0a0f18;
+  --color-surface: #111926;
+  --color-raised: #18233a;
+  --color-line: #1f2b3f;
+  --color-axis: #35465f;
+  --color-ink: #e9eef6;
+  --color-ink-2: #9dabc0;
+  --color-ink-3: #7c8ba3;
+  --color-t1: #338ced;
+  --color-t2: #e76624;
+  --color-up: #53c556;
+  --color-down: #f07a7b;
+  --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+}
+
+:root { color-scheme: dark; }
+
+html, body { background: var(--color-bg); color: var(--color-ink); }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+h1, h2, h3 { text-wrap: balance; }
+
+:focus-visible { outline: 2px solid var(--color-t1); outline-offset: 2px; border-radius: 4px; }
+
+.recharts-wrapper, .recharts-surface, .recharts-wrapper *:focus { outline: none; }
+.recharts-brush-texts { display: none; }
+
+/* 표 */
+.data-table { border-collapse: separate; border-spacing: 0; width: 100%; }
+.data-table th, .data-table td { padding: 7px 10px; white-space: nowrap; border-bottom: 1px solid var(--color-line); }
+.data-table thead th { color: var(--color-ink-2); font-weight: 500; font-size: 12px; background: var(--color-surface); position: sticky; top: 0; z-index: 1; }
+.data-table tbody tr:hover td { background: color-mix(in srgb, var(--color-ink) 4%, transparent); }
+.data-table .sticky-col { position: sticky; left: 0; background: var(--color-surface); z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

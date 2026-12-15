@@ -1,0 +1,33 @@
+name: nasdaq-terms
+
+# 매매와 무관한 별도 웹페이지(nasdaq-terms/)의 테스트·빌드. 그 폴더가 바뀔 때만 돈다.
+# 스케줄 없음 · 시크릿 없음 · 매매 워크플로와 concurrency 그룹을 공유하지 않는다.
+
+on:
+  push:
+    paths:
+      - 'nasdaq-terms/**'
+      - '.github/workflows/nasdaq_terms.yml'
+  pull_request:
+    paths:
+      - 'nasdaq-terms/**'
+      - '.github/workflows/nasdaq_terms.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: nasdaq-terms
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: nasdaq-terms/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
